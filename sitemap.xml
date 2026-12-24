@@ -60,4 +60,10 @@
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://corekit-studio.de/datenschutz/igelbert.html</loc>
+  </url>
+  <url>
+    <loc>https://corekit-studio.de/datenschutz/thaientry.html</loc>
+  </url>
 </urlset>
