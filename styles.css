@@ -1287,3 +1287,28 @@ h3 {
 #sandempire .app-links {
   margin-top: 20px;
 }
+
+/* Crystal Kingdom: breites Schlossbild oben, darunter drei Bilder im Hochformat */
+#crystalkingdom .media-strip {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  width: 100%;
+  max-width: 820px;
+}
+
+#crystalkingdom .media-strip img:nth-child(n) {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  margin: 0;
+  border-radius: clamp(14px, 2vw, 24px);
+}
+
+#crystalkingdom .media-strip img:first-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 1600 / 686;
+}
+
+#crystalkingdom .app-links {
+  margin-top: 18px;
+}
