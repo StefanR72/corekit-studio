@@ -1,0 +1,90 @@
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--paper:#f7f8fb;--card:white;--ink:#121e33;--muted:#505e72;--blue:#125bc4;--line:#dae1ec}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#0e1420;--card:#192333;--ink:#f7faff;--muted:#bcc9dc;--blue:#8abaff;--line:#344159}
+}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.wrap,.footer{width:min(1160px,92%);margin:auto}
+a{color:inherit;text-decoration:none}
+a:hover,.app-links a,.footer a{text-decoration:underline;text-underline-offset:4px}
+.bar,nav,.brand,.actions,.section-heading,.footer{display:flex;align-items:center;gap:24px}
+.bar,.footer,.section-heading{justify-content:space-between;padding:24px 0}
+.brand{font-size:21px;font-weight:750;letter-spacing:-.8px;gap:10px}
+nav,.actions,.back,.button{font-size:15px;font-weight:600}
+.hero{background:radial-gradient(ellipse at 68% 115%,#88ebe1,transparent 58%),linear-gradient(115deg,#eef6ff,#d6eaff 44%,#82abff);color:#101d35;border-radius:32px;position:relative;overflow:hidden;padding:7% 4.5%}
+.copy{position:relative;z-index:1}
+h1,h2,h3,p{margin:0}
+.label,.section-kicker,small{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;color:#205a84}
+h1{font-size:clamp(35px,4.55vw,59px);letter-spacing:-.064em;line-height:1.06;margin:22px 0 34px}
+em{font-style:normal;color:#1558be}
+.actions{gap:10px;flex-wrap:wrap}
+.actions a,.button{background:#15233c;color:white;border-radius:28px;padding:13px 22px}
+.actions a+a{background:#ffffffcf;color:#132343}
+.art{position:absolute;inset:0 0 0 53%;pointer-events:none}
+.art img,.visual img{width:37%;border:5px solid #131821;border-radius:14% / 6.6%;box-shadow:0 18px 34px #11234145;display:block}
+.art img{position:absolute;top:24%;left:5%;transform:rotate(-12deg)}
+.art img:nth-child(2){left:57%;transform:rotate(12deg);top:20%}
+.art img:last-child{left:31%;transform:rotate(2deg);top:10%;width:39%}
+h2{font-size:clamp(34px,4vw,48px);line-height:1.15;letter-spacing:-.055em}
+#apps,#spiele,.contact-section{padding-top:56px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+.tile{border-radius:24px;background:var(--card);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 16px #13264709}
+.tile:hover{outline:2px solid var(--blue);text-decoration:none}
+.visual{background:linear-gradient(130deg,#ffffff70,transparent),var(--tint);aspect-ratio:1.85;overflow:hidden}
+.visual img{width:53%;margin:7% auto 0}
+#spiele .grid{grid-template-columns:repeat(2,1fr)}
+#spiele .visual{aspect-ratio:2.17}
+#spiele img{margin:0;border:0;border-radius:0;width:100%;height:100%;object-fit:cover}
+#spiele .tile:last-child img{object-fit:contain;background:#090502}
+.caption{padding:24px;flex:1;display:flex;flex-direction:column}
+.caption h3:after{content:"";float:right;width:9px;height:9px;border:solid var(--blue);border-width:2px 2px 0 0;transform:rotate(45deg);margin:9px 4px}
+h3{font-size:25px;line-height:1.2;letter-spacing:-.035em}
+.caption p{margin:8px 0 22px;color:var(--muted)}
+small,.section-kicker,.back{color:var(--blue);margin-top:auto}
+.app-detail{padding-top:22px}
+@supports selector(:has(*)){
+ .app-detail:not(:target),main:has(.app-detail:target) .catalog{display:none}
+}
+.section-heading,.footer{flex-wrap:wrap}
+.button{background:#155bc2}
+.disabled-button{background:var(--card);color:var(--muted)}
+.product-layout,.contact-section{display:grid;grid-template-columns:42% 54%;gap:4%}
+.product-copy p,.contact-section p{margin:14px 0;color:var(--muted)}
+.quick-list{padding-left:20px}
+.quick-list li{margin-bottom:8px}
+.medical-note,.footer,.app-links{font-size:14px;color:var(--muted)}
+.media-strip{display:flex;overflow-x:auto;gap:14px;align-items:center;scroll-snap-type:x proximity;padding-bottom:12px}
+.media-strip img{width:auto;height:auto;max-width:95%;max-height:490px;border-radius:16px;scroll-snap-align:start;flex:none}
+.contact-section{margin:56px auto;border-top:1px solid var(--line)}
+.contact-section h2{font-size:34px}
+.contact-list a{display:block;padding:13px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.contact-list span{font-weight:bold;display:inline-block;width:42%}
+.footer{border-top:1px solid var(--line)}
+@media(max-width:950px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .product-layout,.contact-section{display:block}
+ .media-strip img{max-height:410px}
+ .art{left:56%}
+ .art img{border-width:3px}
+}
+@media(max-width:740px){
+ .bar{flex-direction:column;gap:12px;padding:16px 0}
+ nav{gap:18px;font-size:14px}
+ .hero{text-align:center;padding:32px 0 0;border-radius:24px}
+ h1{font-size:clamp(28px,8.7vw,48px);margin:14px 0 22px}
+ .label{font-size:10px}
+ .actions{justify-content:center;gap:6px;font-size:13px}
+ .actions a{padding:13px 12px}
+ .art{position:relative;inset:auto;width:min(94%,420px);height:min(58vw,260px);margin:0 auto}
+ .art img:last-child{top:14%}
+ #apps,#spiele,.contact-section{padding-top:32px}
+ .grid{gap:16px;margin-top:16px}
+ .caption{padding:18px}
+ .contact-list span{display:block;width:auto}
+ .footer{gap:10px}
+}
+@media(max-width:600px){
+ .grid,#spiele .grid{grid-template-columns:1fr}
+ .visual{aspect-ratio:2.15}
+ .caption p{margin-bottom:14px}
+}
